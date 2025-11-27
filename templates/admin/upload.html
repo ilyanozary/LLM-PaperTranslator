@@ -1,0 +1,37 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+<div class="container" style="margin-top: 20px;">
+    <h2>Upload PDF for Translation</h2>
+    {% if get_flashed_messages() %}
+        <div class="alert alert-info">
+            {% for message in get_flashed_messages() %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="file">PDF File:</label>
+            <input type="file" name="file" id="file" accept=".pdf" required class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="source_lang">Source Language:</label>
+            <select name="source_lang" id="source_lang" class="form-control">
+                <option value="en">English</option>
+                <option value="fa">Persian</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="target_lang">Target Language:</label>
+            <select name="target_lang" id="target_lang" class="form-control">
+                <option value="fa">Persian</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Upload and Translate</button>
+        <a href="{{ url_for('admin.index') }}" class="btn btn-default">Cancel</a>
+    </form>
+</div>
+{% endblock %}
+
